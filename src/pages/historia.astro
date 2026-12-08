@@ -1,0 +1,150 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const milestones = [
+  {
+    year: "2013",
+    title: "La raíz fan en MYFANBOX",
+    description:
+      "Todo comienza viviendo la música de cerca y diseñando o interviniendo piezas propias cuando no existía lo que se buscaba para acompañar eras y artistas.",
+  },
+  {
+    year: "2024",
+    title: "Nacen los Mini CDs de MYFANBOX",
+    description:
+      "Surge la idea de llevar la música en formato mini CD coleccionable y llavero para que cada fan conserve su canción, álbum o momento especial en cualquier lugar.",
+  },
+  {
+    year: "Hoy",
+    title: "Comunidad y coleccionables en MYFANBOX",
+    description:
+      "MYFANBOX reúne mini CDs con QR/NFC, llaveros, indumentaria, stickers y piezas personalizadas pensadas para fans que quieren brillar con su música.",
+  },
+];
+
+const pillars = [
+  {
+    title: "Identidad de fandom en MYFANBOX",
+    detail:
+      "Cada lanzamiento celebra eras, canciones y detalles que conectan con quienes viven la música como parte de su día a día.",
+  },
+  {
+    title: "Piezas portátiles y coleccionables en MYFANBOX",
+    detail:
+      "Desde mini CDs en llavero hasta merch y papelería, cada formato está pensado para coleccionar, regalar o llevar siempre contigo.",
+  },
+  {
+    title: "Compra directa y guía clara en MYFANBOX",
+    detail:
+      "Queremos que explorar, pedir y seguir tu envío por número de guía sea simple, transparente y sin fricciones innecesarias.",
+  },
+];
+---
+
+<BaseLayout
+  title="Historia de MYFANBOX | De fans para fans"
+  description="Conoce el origen y la historia de MYFANBOX: cómo nació la pasión por crear mini CDs coleccionables y fan merch hecha con identidad."
+  path="/historia"
+>
+  <section aria-labelledby="historia-myfanbox-h1" class="mfb-grid gap-y-8 pb-12 lg:pb-16">
+    <div class="col-span-4 md:col-span-5 lg:col-span-8">
+      <p class="mb-3 text-xs font-semibold tracking-[0.2em] text-[var(--mfb-ink-muted)] uppercase">
+        HISTORIA · MYFANBOX
+      </p>
+      <h1
+        id="historia-myfanbox-h1"
+        style="view-transition-name: mfb-historia-title;"
+        class="text-[clamp(2.4rem,8.5vw,5.75rem)] leading-[0.96] font-bold tracking-[-0.04em] text-[var(--mfb-ink)]"
+      >
+        Historia de MYFANBOX
+      </h1>
+    </div>
+
+    <div
+      class="col-span-4 flex flex-col justify-end border-t border-[var(--mfb-border)] pt-5 md:col-span-3 md:border-t-0 md:border-l md:pt-0 md:pl-6 lg:col-span-4"
+    >
+      <p class="text-sm leading-relaxed text-[var(--mfb-ink-muted)] sm:text-base">
+        MYFANBOX nace de la experiencia real de ser fan, crear diseños propios y convertir recuerdos musicales en piezas coleccionables con brillo propio.
+      </p>
+    </div>
+  </section>
+
+  <!-- Línea de tiempo de MYFANBOX -->
+  <section aria-labelledby="linea-tiempo-myfanbox-h2" class="mb-14 lg:mb-20">
+    <div class="mfb-grid mb-6 items-baseline">
+      <h2
+        id="linea-tiempo-myfanbox-h2"
+        class="col-span-4 text-2xl font-semibold tracking-tight text-[var(--mfb-ink)] lg:col-span-12"
+      >
+        Recorrido de MYFANBOX
+      </h2>
+    </div>
+
+    <div class="mfb-grid">
+      {milestones.map((item) => (
+        <article class="col-span-4 flex flex-col justify-between rounded-2xl border border-[var(--mfb-border)] bg-[var(--mfb-surface)] p-6">
+          <div>
+            <span class="inline-block rounded-full border border-[var(--mfb-border)] px-3 py-1 text-xs font-semibold text-[var(--mfb-accent)]">
+              {item.year}
+            </span>
+            <h3 class="mt-4 text-lg font-semibold tracking-tight text-[var(--mfb-ink)]">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--mfb-ink-muted)]">
+              {item.description}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Pilares de MYFANBOX -->
+  <section
+    aria-labelledby="pilares-myfanbox-h2"
+    class="mfb-grid rounded-2xl border border-[var(--mfb-border)] bg-[var(--mfb-surface)] p-6 sm:p-8"
+  >
+    <div class="col-span-4 mb-2 lg:col-span-12">
+      <h2
+        id="pilares-myfanbox-h2"
+        class="text-2xl font-semibold tracking-tight text-[var(--mfb-ink)]"
+      >
+        Lo que define a MYFANBOX
+      </h2>
+    </div>
+
+    {pillars.map((pillar) => (
+      <div class="col-span-4 border-t border-[var(--mfb-border)] pt-5">
+        <h3 class="text-base font-semibold tracking-tight text-[var(--mfb-ink)]">
+          {pillar.title}
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--mfb-ink-muted)]">
+          {pillar.detail}
+        </p>
+      </div>
+    ))}
+
+    <div class="col-span-4 mt-4 flex flex-wrap items-center gap-5 border-t border-[var(--mfb-border)] pt-6 text-sm lg:col-span-12">
+      <a
+        href="/#catalogo-myfanbox"
+        class="font-medium text-[var(--mfb-ink)] underline decoration-[var(--mfb-accent)] decoration-2 underline-offset-4"
+      >
+        Ver colección de MYFANBOX
+      </a>
+      <a
+        href="/#guia-myfanbox"
+        class="text-[var(--mfb-ink-muted)] transition hover:text-[var(--mfb-ink)]"
+      >
+        Consultar número de guía
+      </a>
+      <a
+        href="https://www.instagram.com/myfanbox.co/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[var(--mfb-ink-muted)] transition hover:text-[var(--mfb-ink)]"
+      >
+        @myfanbox.co ↗
+      </a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --mfb-bg: oklch(0.13 0.015 295);
+  --mfb-surface: oklch(0.18 0.02 295);
+  --mfb-surface-elevated: oklch(0.23 0.025 300);
+  --mfb-ink: oklch(0.98 0.004 295);
+  --mfb-ink-muted: oklch(0.76 0.015 295);
+  --mfb-border: oklch(0.34 0.025 295);
+  --mfb-accent: oklch(0.74 0.21 335);
+  --mfb-on-accent: oklch(0.12 0.02 335);
+}
+
+[data-theme="light"] {
+  --mfb-bg: oklch(0.985 0.005 295);
+  --mfb-surface: oklch(0.945 0.01 295);
+  --mfb-surface-elevated: oklch(1 0 0);
+  --mfb-ink: oklch(0.15 0.015 295);
+  --mfb-ink-muted: oklch(0.42 0.02 295);
+  --mfb-border: oklch(0.82 0.015 295);
+  --mfb-accent: oklch(0.54 0.22 335);
+  --mfb-on-accent: oklch(0.99 0.004 335);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--mfb-bg);
+    color: var(--mfb-ink);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+  }
+
+  /* Grid 4 cols móvil / 8 cols tablet / 12 cols escritorio */
+  .mfb-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .mfb-grid > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 768px) {
+    .mfb-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mfb-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+}
+
+/* Único CTA primario de la interfaz */
+.mfb-cta-primary {
+  background-color: var(--mfb-accent);
+  color: var(--mfb-on-accent);
+}
+
+/* Marquee continuo encapsulado */
+@keyframes mfb-marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.mfb-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mfb-marquee-scroll 26s linear infinite;
+}
+
+.mfb-marquee-wrap:hover .mfb-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mfb-marquee-track {
+    animation: none;
+  }
+}
+
+/* View Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}

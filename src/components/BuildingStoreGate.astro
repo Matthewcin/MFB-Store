@@ -1,0 +1,96 @@
+---
+interface Props {
+  whatsappHref?: string;
+}
+
+const {
+  whatsappHref = "https://wa.me/573000000000?text=" +
+    encodeURIComponent("Hola MYFANBOX, quiero info mientras terminan de construir la tienda."),
+} = Astro.props;
+---
+
+<section
+  id="mfb-building-gate"
+  aria-labelledby="building-myfanbox-title"
+  class="mx-auto flex min-h-[78vh] max-w-6xl items-center px-4 py-12 sm:px-6"
+>
+  <div class="mfb-grid w-full items-end gap-y-8">
+    <div class="col-span-4 md:col-span-5 lg:col-span-8">
+      <p class="mb-3 text-xs font-semibold tracking-[0.2em] text-[var(--mfb-ink-muted)] uppercase">
+        MYFANBOX · EN CONSTRUCCIÓN
+      </p>
+      <h1
+        id="building-myfanbox-title"
+        class="text-[clamp(2.4rem,9vw,6rem)] leading-[0.96] font-bold tracking-[-0.04em] text-[var(--mfb-ink)]"
+      >
+        Construyendo tienda MYFANBOX
+      </h1>
+      <p class="mt-4 max-w-xl text-sm leading-relaxed text-[var(--mfb-ink-muted)] sm:text-base">
+        Estamos preparando los Mini CDs coleccionables, llaveros y fan merch de MYFANBOX con compra directa y seguimiento por número de guía.
+      </p>
+    </div>
+
+    <div
+      class="col-span-4 flex flex-col gap-5 rounded-2xl border border-[var(--mfb-border)] bg-[var(--mfb-surface)] p-6 md:col-span-3 lg:col-span-4"
+    >
+      <h2 class="text-lg font-semibold tracking-tight text-[var(--mfb-ink)]">
+        Atención directa MYFANBOX
+      </h2>
+      <p class="text-xs leading-relaxed text-[var(--mfb-ink-muted)] sm:text-sm">
+        ¿Buscas un diseño personalizado o consultar un pedido en curso? Escríbenos directo mientras publicamos el catálogo completo.
+      </p>
+
+      <!-- Único CTA primario en esta vista -->
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mfb-cta-primary inline-flex w-fit items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition hover:opacity-90"
+      >
+        Escribir a MYFANBOX
+      </a>
+
+      <div class="flex flex-wrap items-center gap-4 border-t border-[var(--mfb-border)] pt-4 text-xs text-[var(--mfb-ink-muted)]">
+        <a
+          href="https://www.instagram.com/myfanbox.co/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline hover:text-[var(--mfb-ink)]"
+        >
+          @myfanbox.co ↗
+        </a>
+        <button
+          id="mfb-bypass-building"
+          type="button"
+          class="underline hover:text-[var(--mfb-ink)]"
+        >
+          Ver adelanto
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const gate = document.getElementById("mfb-building-gate");
+  const storeContent = document.getElementById("mfb-store-content");
+  const bypassBtn = document.getElementById("mfb-bypass-building");
+
+  // Permite revisar el adelanto con ?preview=store o pulsando "Ver adelanto"
+  const params = new URLSearchParams(window.location.search);
+  const allowPreview = params.get("preview") === "store" || sessionStorage.getItem("mfb_preview") === "1";
+
+  function showStore() {
+    gate?.classList.add("hidden");
+    storeContent?.classList.remove("hidden");
+  }
+
+  if (allowPreview) {
+    showStore();
+  }
+
+  bypassBtn?.addEventListener("click", () => {
+    sessionStorage.setItem("mfb_preview", "1");
+    showStore();
+  });
+</script>
